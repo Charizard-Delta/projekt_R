@@ -1,7 +1,7 @@
-name: "projekt_R"
+name: projekt_R
 output_dir: ../docs
 navbar:
-  title: "projekt_R"
+  title: projekt_R
   left:
   - text: Home
     href: index.html
@@ -11,6 +11,10 @@ navbar:
     href: analysis.html
   - text: Prezentacja
     href: prezentacja.html
+  right:
+  - icon: fab fa-github
+    text: Source code
+    href: https://github.com/Charizard-Delta/projekt_R
 output:
   workflowr::wflow_html:
     toc: yes
