@@ -1,0 +1,62 @@
+---
+title: "Analiza Danych w R"
+output: workflowr::wflow_html
+editor_options:
+  chunk_output_type: console
+---
+
+## Wstęp
+W tej sekcji przeanalizuję zbiór danych `mpg` dostępny w pakiecie `ggplot2`.
+Zawiera on dane o zużyciu paliwa dla popularnych modeli samochodów z lat 1999-2008.
+
+```{r setup, message=FALSE, warning=FALSE}
+# Ładowanie bibliotek
+library(tidyverse) # Zawiera ggplot2 i dplyr
+
+dane_2008 <- mpg %>%
+  filter(year == 2008) %>%                 # Filtrowanie
+  mutate(srednie_spalanie = (cty + hwy)/2) %>% # Nowa kolumna (mutate)
+  select(manufacturer, model, displ, srednie_spalanie, class)
+
+# Podsumowanie - średnie spalanie dla klasy samochodu
+podsumowanie <- dane_2008 %>%
+  group_by(class) %>%
+  summarise(
+    srednia = mean(srednie_spalanie),
+    liczba_aut = n()
+  ) %>%
+  arrange(desc(srednia))
+
+# Wyświetlenie tabeli
+knitr::kable(podsumowanie, caption = "Średnie spalanie wg klasy auta (2008)")
+```
+Większość samochodów, które zostały opisane w tabeli, osiągają spalanie na poziomie ~20-25MPG.
+```{r}
+library(tidyverse)
+
+dane_2008 <- mpg %>%
+  filter(year == 2008) %>%                 # Filtrowanie
+  mutate(srednie_spalanie = (cty + hwy)/2) %>% # Nowa kolumna (mutate)
+  select(manufacturer, model, displ, srednie_spalanie, class)
+
+ggplot(dane_2008, aes(x = srednie_spalanie)) +
+  geom_histogram(binwidth = 2, fill = "skyblue", color = "black") +
+  labs(
+    title = "Rozkład średniego spalania aut z 2008 roku",
+    x = "Mile na galon (MPG)",
+    y = "Liczba samochodów"
+  ) +
+  theme_minimal()
+
+ggplot(dane_2008, aes(x = displ, y = srednie_spalanie)) +
+  geom_point(aes(color = class)) +
+  geom_smooth(method = "lm", se = FALSE, color = "darkred") +
+  labs(
+    title = "Pojemność silnika a spalanie",
+    x = "Pojemność silnika (litry)",
+    y = "Średnie spalanie (MPG)",
+    color = "Klasa auta"
+  ) +
+  theme_minimal()
+```
+Widoczna jest silna korelacja ujemna - im samochód ma większy silnik, tym ma on mniejszą ekonomię spalania.

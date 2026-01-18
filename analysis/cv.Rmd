@@ -1,0 +1,32 @@
+---
+title: "Moje CV"
+output: workflowr::wflow_html
+editor_options:
+  chunk_output_type: console
+---
+
+## Dane podstawowe
+* **Imię i nazwisko:** Filip Łachut
+* **E-mail:** 99137@student.puls.edu.pl
+* **Telefon:** +81 03-893-5655
+
+## Wykształcenie
+* **2024 – :** Uniwersytet Przyrodniczy w Poznaniu, Kierunek: Informatyka i Inżyniernia Danych
+* **2020 – 2024:** Technikum Samochodowe/Zespół Szkół Samochodowych, Profil patronacki: VW A.G.
+* **2017 - 2020:** Gimnazjum nr. 5655 w Poznaniu, Profil: Informatyka
+* **2010 - 2017:** Szkoła Podstawowa nr. 1337 w Poznaniu
+
+## Umiejętności
+* **Języki programowania:** JavaScript/NodeJS (średnio-zaawansowany), R/RStudio (początkujący), Python (początkujący) 
+* **Narzędzia:** RStudio, Git, VSCode
+* **Języki obce:** Angielski (C1)
+
+## Doświadczenie / Projekty
+### Administrator serwera (personalny projekt)
+* Przygotowanie serwera do pracy
+* Ustalenie zasobów które będą wykorzystane podczas użytku
+* Monitoring pracy serwera oraz jego użytkowników
+
+### Deweloper aplikacji (personalny projekt)
+* Tworzenie zasobów potrzebnych do operacji
+* Utworzenie kodu który będzie działał w tle podczas użytku programu

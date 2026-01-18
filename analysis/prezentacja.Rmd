@@ -1,0 +1,10 @@
+---
+title: "Moja Prezentacja"
+output: workflowr::wflow_html
+---
+
+Poniżej znajduje się moja prezentacja o pasjach, wykonana w Quarto.
+
+[Otwórz prezentację w pełnym oknie](slides.html) `Prezentacja z jakiegoś powodu w obu wersjach nie pokazuje się prawidłowo - próbowałem to naprawić, ale bezskutecznie`
+
+<iframe src="slides.html" width="100%" height="600px" style="border:none;"></iframe>
